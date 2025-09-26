@@ -1,0 +1,16 @@
+[Unit]
+Description=Cloudflare Tunnel for PixelPot
+After=network.target pixelpot-server.service
+Wants=pixelpot-server.service
+
+[Service]
+Type=simple
+User=YOUR_USERNAME
+ExecStart=/usr/bin/cloudflared tunnel run pixelpot
+Restart=always
+RestartSec=10
+StandardOutput=append:/var/log/pixelpot-tunnel.log
+StandardError=append:/var/log/pixelpot-tunnel.log
+
+[Install]
+WantedBy=multi-user.target

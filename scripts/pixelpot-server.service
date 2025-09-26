@@ -1,0 +1,16 @@
+[Unit]
+Description=PixelPot Web Server
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/pixelpot/server
+ExecStart=/usr/bin/node /home/pi/pixelpot/server/index.js
+Restart=always
+RestartSec=10
+StandardOutput=append:/var/log/pixelpot-server.log
+StandardError=append:/var/log/pixelpot-server.log
+
+[Install]
+WantedBy=multi-user.target

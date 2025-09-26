@@ -1,0 +1,17 @@
+[Unit]
+Description=PixelPot Display Service
+After=network.target pixelpot-server.service
+Requires=pixelpot-server.service
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/pixelpot/display
+ExecStart=/home/pi/pixelpot/display/venv/bin/python /home/pi/pixelpot/display/display.py
+Restart=always
+RestartSec=10
+StandardOutput=append:/var/log/pixelpot-display.log
+StandardError=append:/var/log/pixelpot-display.log
+
+[Install]
+WantedBy=multi-user.target
